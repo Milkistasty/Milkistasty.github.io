@@ -7,48 +7,88 @@
     <title>Wenhe Wang</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="stylesheet.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+    <div class="progress-bar" id="progressBar"></div>
     <div class="container">
         <div class="left-column">
             <div class="profile-section">
-                <img src="./assets/imgs/portrait.jpg" alt="Wenhe Wang" class="profile-pic">
+                <div class="portrait-frame">
+                    <img src="./assets/imgs/portrait.jpg" alt="Wenhe Wang" class="profile-pic">
+                </div>
                 <h1 class="heading">Wenhe Wang</h1>
+                <p class="role-line">Senior Applied ML Scientist</p>
             </div>
             <nav>
-                <a href="#about" class="nav-item" data-nav="aboutNavItem">About Me</a>
-                <a href="#projects" class="nav-item" data-nav="projectNavItem">Projects</a>
-                <a href="#posters" class="nav-item" data-nav="postersNavItem">Posters</a>
-                <a href="#certificates" class="nav-item" data-nav="certificatesNavItem">Certificates</a>
-                <a href="#education" class="nav-item" data-nav="educationNavItem">Education</a>
+                <a href="#about" class="nav-item" data-nav="aboutNavItem"><span class="nav-no">01</span>About Me</a>
+                <a href="#projects" class="nav-item" data-nav="projectNavItem"><span class="nav-no">02</span>Projects</a>
+                <a href="#posters" class="nav-item" data-nav="postersNavItem"><span class="nav-no">03</span>Posters</a>
+                <a href="#certificates" class="nav-item" data-nav="certificatesNavItem"><span class="nav-no">04</span>Certificates</a>
+                <a href="#education" class="nav-item" data-nav="educationNavItem"><span class="nav-no">05</span>Education</a>
             </nav>
-            <div class="social-icons">
-                <a href="mailto:wenhewangcrane@gmail.com" title="Email"><i class="far fa-envelope"></i></a>
-                <a href="https://github.com/Milkistasty" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/wenhe-wang/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            </div>
-            <div id="darkModeToggle" class="dark-mode-toggle">
-                <span id="toggleIcon">🌙</span>
+            <div class="sidebar-foot">
+                <div class="social-icons">
+                    <a href="mailto:wenhewangcrane@gmail.com" title="Email"><i class="far fa-envelope"></i></a>
+                    <a href="https://github.com/Milkistasty" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/wenhe-wang/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <div id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">
+                        <span id="toggleIcon">🌙</span>
+                    </div>
+                </div>
+                <p class="status"><span class="pulse"></span>building Autodesk Assistant</p>
             </div>
         </div>
         <div class="right-column">
-            <section id="about" class="section" data-section="aboutNavItem">
-                <h2>Hello! &#128075;</h2>
-                <p>
-                <b>
-                    I'm Wenhe Wang, a Senior Applied Machine Learning Scientist with a Master's in Visual Computing from SFU. I build production AI systems across LLM, RAG, and agentic pipelines, computer vision, and cloud data infrastructure &mdash; shipping models for fraud detection, content moderation, image processing, multi-agent assistants, and conversational AI.
-                </b>
-                </p>
+            <section id="about" class="section hero" data-section="aboutNavItem">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <div class="sec reveal">§01 · About</div>
+                        <h2 class="hero-title reveal">Hello! &#128075;</h2>
+                        <p class="typeline reveal">I build <span id="typed" class="typed">agents that act.</span><span class="caret"></span></p>
+                        <p class="lead reveal">I'm Wenhe, a Senior Applied ML Scientist with a Master's in Visual Computing from SFU. I take AI from research to production: <span class="hl">LLMs, RAG &amp; agents</span>, <span class="hl">computer vision</span> and <span class="hl">cloud data infrastructure</span>.</p>
 
-                <p>My work spans sectors from CAD, BIM, edge devices, fintech, and consulting to short-video platforms, including leading projects at Autodesk, Samsung Research Canada, Cavallo Technologies, TikTok, China Guangfa Bank, and KPMG.</p>
-                <p>I received my M.Sc. in Financial Engineering from University of Reading in 2019 and my B.Ec. in Financial Engineering from Nankai University in 2017.</p>
+                        <div class="shipped reveal" aria-label="What I've shipped">
+                            <span class="mini-label">shipped</span>
+                            <span class="ship-chip"><i class="fas fa-shield-halved"></i>fraud detection</span>
+                            <span class="ship-chip"><i class="fas fa-eye-slash"></i>content moderation</span>
+                            <span class="ship-chip"><i class="fas fa-image"></i>image processing</span>
+                            <span class="ship-chip"><i class="fas fa-diagram-project"></i>multi-agent assistants</span>
+                            <span class="ship-chip"><i class="fas fa-comments"></i>conversational AI</span>
+                        </div>
+
+                        <div class="journey reveal" aria-label="Path so far">
+                            <div class="journey-head"><span class="mini-label">path so far</span><span class="journey-key"><i class="k-work"></i>industry <i class="k-edu"></i>education</span></div>
+                            <ol class="journey-track" id="journeyTrack"></ol>
+                            <p class="journey-note" id="journeyNote">hover a logo</p>
+                        </div>
+
+                    </div>
+                    <div class="hero-viz reveal" aria-label="Map of this site's project areas">
+                        <svg id="topicGraph" viewBox="0 0 440 440" role="img"></svg>
+                        <div class="float-chip c1"><b>route</b>(query) → <u>"domain"</u></div>
+                        <div class="float-chip c2"><b>call_tool</b>("usage_profile")</div>
+                        <div class="float-chip c3"><b>judge</b>(response) → <u>0.92</u></div>
+                        <p class="viz-hint">click a node to jump in</p>
+                    </div>
+                </div>
             </section>
 
             <section id="projects" class="section" data-section="projectNavItem">
-            
+
             <div id="projects" class="section" section="projectNavItem">
-                <h2>Projects</h2>
-                <p>Selected personal, research, and course projects across NLP, computer vision, cloud systems, and finance.</p>
+                <div class="sec reveal">§02 · Projects</div>
+                <h2 class="reveal">Projects</h2>
+                <p class="reveal">Selected personal, research, and course projects across NLP, computer vision, cloud systems, and finance.</p>
+
+                <div class="filter-bar reveal" id="projectFilter" role="tablist" aria-label="Filter projects">
+                    <button class="filter-chip on" data-filter="all">All <span></span></button>
+                    <button class="filter-chip" data-filter="nlp">NLP <span></span></button>
+                    <button class="filter-chip" data-filter="cv">Vision &amp; Graphics <span></span></button>
+                    <button class="filter-chip" data-filter="asr">ASR &amp; TTS <span></span></button>
+                    <button class="filter-chip" data-filter="cloud">Cloud <span></span></button>
+                    <button class="filter-chip" data-filter="finance">Finance <span></span></button>
+                </div>
 
                 <div class="project-container">
 
@@ -62,7 +102,7 @@
                         <div class="project-grid">
 
                         <!-- Autodesk Assistant -->
-                        <div class="project-card">
+                        <div class="project-card featured">
                             <div class="project-video">
                                 <iframe
                                     src="https://www.youtube.com/embed/P7-3LDrC1aM?playsinline=1&amp;rel=0"
@@ -84,7 +124,7 @@
                         <!-- Preference Optimization -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/nlp-PO.jpg">
+                                <img src="./assets/imgs/nlp-PO.jpg" alt="Preference Optimization" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Preference Optimization</h3>
@@ -98,7 +138,7 @@
                         <!-- Prompt Tuning for Text Generation -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/nlp-prefixtuning.jpg">
+                                <img src="./assets/imgs/nlp-prefixtuning.jpg" alt="Prompt Tuning for Text Generation" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Prompt Tuning for Text Generation</h3>
@@ -112,7 +152,7 @@
                         <!-- BERT Finetuning for Robust Phrasal Chunking -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/nlp-bertchunking.jpg">
+                                <img src="./assets/imgs/nlp-bertchunking.jpg" alt="BERT Finetuning for Robust Phrasal Chunking" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>BERT Finetuning for Robust Phrasal Chunking</h3>
@@ -126,7 +166,7 @@
                         <!-- Word Vectors and the Analogy Task -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/nlp-analogy.jpg">
+                                <img src="./assets/imgs/nlp-analogy.jpg" alt="Word Vectors and the Analogy Task" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Word Vectors and the Analogy Task</h3>
@@ -140,7 +180,7 @@
                         <!-- Segmentation into Words -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/nlp-ensegment.jpg">
+                                <img src="./assets/imgs/nlp-ensegment.jpg" alt="Segmentation into Words" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Segmentation into Words</h3>
@@ -166,7 +206,7 @@
                         <!-- Unity Cyberpunk Project -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/hologram.jpg">
+                                <img src="./assets/imgs/hologram.jpg" alt="Unity Cyberpunk Hologram and Teleport effects" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Unity Cyberpunk Hologram and Teleport effects</h3>
@@ -180,7 +220,7 @@
                         <!-- 3D Reconstruction using Neural Fields -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-neuralfield.jpeg">
+                                <img src="./assets/imgs/cv-neuralfield.jpeg" alt="3D Reconstruction using Neural Fields" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>3D Reconstruction using Neural Fields (NeRF)</h3>
@@ -194,7 +234,7 @@
                         <!-- Latent Manipulation with StyleGAN2 -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-latentmanipulation.png">
+                                <img src="./assets/imgs/cv-latentmanipulation.png" alt="Latent Manipulation with StyleGAN2" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Latent Manipulation with StyleGAN2</h3>
@@ -208,7 +248,7 @@
                         <!-- Image to image translation with CycleGAN -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-cyclegan.jpg">
+                                <img src="./assets/imgs/cv-cyclegan.jpg" alt="Image to image translation with CycleGAN" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Image to image translation with CycleGAN</h3>
@@ -222,7 +262,7 @@
                         <!-- Pose Regression with PoseNet -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-posenet.png">
+                                <img src="./assets/imgs/cv-posenet.png" alt="Pose Regression with PoseNet" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Pose Regression with PoseNet</h3>
@@ -236,7 +276,7 @@
                         <!-- Object Detection with SSD -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-objectdetection.png">
+                                <img src="./assets/imgs/cv-objectdetection.png" alt="Object Detection with SSD" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Object Detection with SSD</h3>
@@ -250,7 +290,7 @@
                         <!-- FPS VR Game with Unity -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-fps.jpg">
+                                <img src="./assets/imgs/cv-fps.jpg" alt="FPS VR Game with Unity" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>FPS VR Game with Unity</h3>
@@ -264,7 +304,7 @@
                         <!-- Epipolar geometry -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-epipolargeo.png">
+                                <img src="./assets/imgs/cv-epipolargeo.png" alt="Epipolar geometry" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Epipolar geometry</h3>
@@ -278,7 +318,7 @@
                         <!-- Image segmentation with UNet -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-unet.png">
+                                <img src="./assets/imgs/cv-unet.png" alt="Image segmentation with UNet" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Image segmentation with UNet</h3>
@@ -292,7 +332,7 @@
                         <!-- Poisson Blending -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-poissonblending.jpg">
+                                <img src="./assets/imgs/cv-poissonblending.jpg" alt="Poisson Blending" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Poisson Blending</h3>
@@ -306,7 +346,7 @@
                         <!-- Active Contours -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/cv-activecontours.png">
+                                <img src="./assets/imgs/cv-activecontours.png" alt="Active Contours" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Active Contours</h3>
@@ -332,7 +372,7 @@
                         <!-- UAT Bot Project -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/uat-bot-project.jpg">
+                                <img src="./assets/imgs/uat-bot-project.jpg" alt="UAT Callbot architecture" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>UAT Callbot</h3>
@@ -358,7 +398,7 @@
                         <!-- Containerized or Serverless Learning -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/serverless-serverful-deployment.jpg">
+                                <img src="./assets/imgs/serverless-serverful-deployment.jpg" alt="Containerized or Serverless Learning" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Containerized or Serverless Learning</h3>
@@ -384,7 +424,7 @@
                         <!-- Option Pricing -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/optionpricing.png">
+                                <img src="./assets/imgs/optionpricing.png" alt="Option Pricing" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Option Pricing</h3>
@@ -398,7 +438,7 @@
                         <!-- MSCI Belgium Index Trading Strategy -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/qmf-final-project.jpg">
+                                <img src="./assets/imgs/qmf-final-project.jpg" alt="MSCI Belgium Index Trading Strategy" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>MSCI Belgium Index Trading Strategy</h3>
@@ -417,13 +457,14 @@
             </section>
 
             <section id="posters" class="section" data-section="postersNavItem">
-                <h2>Posters</h2>
-                <p>These are some posters of selected research projects.</p>
-                <div class="project-grid">
+                <div class="sec reveal">§03 · Posters</div>
+                <h2 class="reveal">Posters</h2>
+                <p class="reveal">These are some posters of selected research projects.</p>
+                <div class="project-grid poster-grid">
                     <!-- LLaVa Poster -->
                     <div class="project-card">
                         <div class="project-image">
-                            <img src="./assets/imgs/nlp-finalproject.png" alt="LLaVa Project">
+                            <img src="./assets/imgs/nlp-finalproject.png" alt="LLaVa Project" loading="lazy">
                         </div>
                         <div class="project-info">
                             <h3>Contrastive Approach in LLaVa</h3>
@@ -440,7 +481,7 @@
                     <!-- StyleGAN3 Poster -->
                     <div class="project-card">
                         <div class="project-image">
-                            <img src="./assets/imgs/cv-stylegan3.jpeg" alt="StyleGAN3">
+                            <img src="./assets/imgs/cv-stylegan3.jpeg" alt="StyleGAN3" loading="lazy">
                         </div>
                         <div class="project-info">
                             <h3>This Cow Does Not Exist: Applying StyleGAN3 for Creating Realistic Cow Images</h3>
@@ -461,8 +502,17 @@
             </section>
 
             <section id="certificates" class="section" data-section="certificatesNavItem">
-                <h2>Certificates</h2>
-                <p>"Ars longa, vita brevis" &mdash; selected certifications that reflect my continued learning across AI engineering, data platforms, and cloud ML.</p>
+                <div class="sec reveal">§04 · Certificates</div>
+                <h2 class="reveal">Certificates</h2>
+                <p class="epigraph reveal">My life is finite, yet knowledge is infinite.</p>
+
+                <div class="filter-bar reveal" id="certFilter" role="tablist" aria-label="Filter certificates">
+                    <button class="filter-chip on" data-filter="all">All <span></span></button>
+                    <button class="filter-chip" data-filter="aws">AWS <span></span></button>
+                    <button class="filter-chip" data-filter="anthropic">Anthropic <span></span></button>
+                    <button class="filter-chip" data-filter="databricks">Databricks <span></span></button>
+                    <button class="filter-chip" data-filter="huggingface">Hugging Face <span></span></button>
+                </div>
 
                 <!-- AWS -->
                 <div class="cert-category" data-brand="aws">
@@ -471,11 +521,11 @@
                         <h3 class="cert-brand-name">AWS</h3>
                         <span class="cert-count">2</span>
                     </div>
-                    <div class="project-grid">
+                    <div class="project-grid cert-grid">
                         <!-- AWS Certified Generative AI Developer – Professional Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/aws genai developer professional.png" alt="AWS Certified Generative AI Developer – Professional Certificate">
+                                <img src="./assets/imgs/aws genai developer professional.png" alt="AWS Certified Generative AI Developer – Professional Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>AWS Certified Generative AI Developer – Professional Certificate</h3>
@@ -485,7 +535,7 @@
                         <!-- AWS Certified Machine Learning Engineer – Associate Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/aws mle associate.png" alt="AWS Certified Machine Learning Engineer – Associate Certificate">
+                                <img src="./assets/imgs/aws mle associate.png" alt="AWS Certified Machine Learning Engineer – Associate Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>AWS Certified Machine Learning Engineer – Associate Certificate</h3>
@@ -502,11 +552,11 @@
                         <h3 class="cert-brand-name">Anthropic</h3>
                         <span class="cert-count">12</span>
                     </div>
-                    <div class="project-grid">
+                    <div class="project-grid cert-grid">
                         <!-- Introduction to Claude Cowork -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/intro-to-claude-cowork.jpg" alt="Introduction to Claude Cowork Certificate">
+                                <img src="./assets/imgs/intro-to-claude-cowork.jpg" alt="Introduction to Claude Cowork Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Introduction to Claude Cowork</h3>
@@ -517,7 +567,7 @@
                         <!-- Claude 101 -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/claude-101.jpg" alt="Claude 101 Certificate">
+                                <img src="./assets/imgs/claude-101.jpg" alt="Claude 101 Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Claude 101</h3>
@@ -528,7 +578,7 @@
                         <!-- Claude Code 101 -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/claude-code-101.jpg" alt="Claude Code 101 Certificate">
+                                <img src="./assets/imgs/claude-code-101.jpg" alt="Claude Code 101 Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Claude Code 101</h3>
@@ -539,7 +589,7 @@
                         <!-- Claude Code in Action -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/claude-code-in-action.jpg" alt="Claude Code in Action Certificate">
+                                <img src="./assets/imgs/claude-code-in-action.jpg" alt="Claude Code in Action Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Claude Code in Action</h3>
@@ -550,7 +600,7 @@
                         <!-- AI Fluency: Framework & Foundations -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/claude-ai-fluency.jpg" alt="AI Fluency: Framework & Foundations Certificate">
+                                <img src="./assets/imgs/claude-ai-fluency.jpg" alt="AI Fluency: Framework & Foundations Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>AI Fluency: Framework &amp; Foundations</h3>
@@ -561,7 +611,7 @@
                         <!-- Building with the Claude API -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/building-with-the-claude-api.jpg" alt="Building with the Claude API Certificate">
+                                <img src="./assets/imgs/building-with-the-claude-api.jpg" alt="Building with the Claude API Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Building with the Claude API</h3>
@@ -572,7 +622,7 @@
                         <!-- AI Capabilities and Limitations -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/ai-capabilities-and-limitations.jpg" alt="AI Capabilities and Limitations Certificate">
+                                <img src="./assets/imgs/ai-capabilities-and-limitations.jpg" alt="AI Capabilities and Limitations Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>AI Capabilities and Limitations</h3>
@@ -583,7 +633,7 @@
                         <!-- Introduction to Model Context Protocol -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/introduction-to-model-context-protocol.jpg" alt="Introduction to Model Context Protocol Certificate">
+                                <img src="./assets/imgs/introduction-to-model-context-protocol.jpg" alt="Introduction to Model Context Protocol Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Introduction to Model Context Protocol</h3>
@@ -594,7 +644,7 @@
                         <!-- Model Context Protocol: Advanced Topics -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/model-context-protocol-advanced-topics.jpg" alt="Model Context Protocol: Advanced Topics Certificate">
+                                <img src="./assets/imgs/model-context-protocol-advanced-topics.jpg" alt="Model Context Protocol: Advanced Topics Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Model Context Protocol: Advanced Topics</h3>
@@ -605,7 +655,7 @@
                         <!-- Introduction to Subagents -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/introduction-to-subagents.jpg" alt="Introduction to Subagents Certificate">
+                                <img src="./assets/imgs/introduction-to-subagents.jpg" alt="Introduction to Subagents Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Introduction to Subagents</h3>
@@ -616,7 +666,7 @@
                         <!-- Introduction to Agent Skills -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/introduction-to-agent-skills.jpg" alt="Introduction to Agent Skills Certificate">
+                                <img src="./assets/imgs/introduction-to-agent-skills.jpg" alt="Introduction to Agent Skills Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Introduction to Agent Skills</h3>
@@ -627,7 +677,7 @@
                         <!-- Claude with Amazon Bedrock -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/claude-with-amazon-bedrock.jpg" alt="Claude with Amazon Bedrock Certificate">
+                                <img src="./assets/imgs/claude-with-amazon-bedrock.jpg" alt="Claude with Amazon Bedrock Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Claude with Amazon Bedrock</h3>
@@ -644,11 +694,11 @@
                         <h3 class="cert-brand-name">Databricks</h3>
                         <span class="cert-count">6</span>
                     </div>
-                    <div class="project-grid">
+                    <div class="project-grid cert-grid">
                         <!-- GenAI Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/genai-cert.jpg" alt="GenAI Certificate">
+                                <img src="./assets/imgs/genai-cert.jpg" alt="GenAI Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Databricks Certified Generative AI Engineer Associate</h3>
@@ -659,7 +709,7 @@
                         <!-- ML Pro Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/mlpro-cert.jpg" alt="ML Pro Certificate">
+                                <img src="./assets/imgs/mlpro-cert.jpg" alt="ML Pro Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Databricks Certified Machine Learning Professional</h3>
@@ -670,7 +720,7 @@
                         <!-- DE Pro Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/depro-cert.jpg" alt="DE Pro Certificate">
+                                <img src="./assets/imgs/depro-cert.jpg" alt="DE Pro Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Databricks Certified Data Engineer Professional</h3>
@@ -681,7 +731,7 @@
                         <!-- ML Asso Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/mlasso-cert.jpg" alt="ML Asso Certificate">
+                                <img src="./assets/imgs/mlasso-cert.jpg" alt="ML Asso Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Databricks Certified Machine Learning Associate</h3>
@@ -692,7 +742,7 @@
                         <!-- DE Asso Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/deasso-cert.jpg" alt="DE Asso Certificate">
+                                <img src="./assets/imgs/deasso-cert.jpg" alt="DE Asso Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Databricks Certified Data Engineer Associate</h3>
@@ -703,7 +753,7 @@
                         <!-- LH Fund Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/lakehouse-fund-cert.jpg" alt="LH Fund Certificate">
+                                <img src="./assets/imgs/lakehouse-fund-cert.jpg" alt="LH Fund Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Databricks Lakehouse Fundamentals</h3>
@@ -720,11 +770,11 @@
                         <h3 class="cert-brand-name">Hugging Face</h3>
                         <span class="cert-count">4</span>
                     </div>
-                    <div class="project-grid">
+                    <div class="project-grid cert-grid">
                         <!-- Hugging Face MCP for Production Automation -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/mcp-unit3.png" alt="Hugging Face MCP for Production Automation">
+                                <img src="./assets/imgs/mcp-unit3.png" alt="Hugging Face MCP for Production Automation" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Hugging Face MCP for Production Automation</h3>
@@ -736,7 +786,7 @@
                         <!-- Hugging Face MCP Course Certificate of Achievement -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/fundamentals-of-mcp.webp" alt="Hugging Face MCP Course Certificate of Achievement">
+                                <img src="./assets/imgs/fundamentals-of-mcp.webp" alt="Hugging Face MCP Course Certificate of Achievement" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Hugging Face MCP Course Certificate of Achievement</h3>
@@ -748,7 +798,7 @@
                         <!-- Hugging Face Agents Course Certificate of Excellence -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/HF Agents Course Certificate.webp" alt="Hugging Face Agentic AI Course Certificate of Excellence">
+                                <img src="./assets/imgs/HF Agents Course Certificate.webp" alt="Hugging Face Agentic AI Course Certificate of Excellence" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Hugging Face Agentic AI Course Certificate of Excellence</h3>
@@ -760,7 +810,7 @@
                         <!-- Hugging Face Fundamentals of Agents Certificate -->
                         <div class="project-card">
                             <div class="project-image">
-                                <img src="./assets/imgs/HF fundamentals of agents Certificate.webp" alt="Hugging Face Fundamentals of Agentic AI Certificate">
+                                <img src="./assets/imgs/HF fundamentals of agents Certificate.webp" alt="Hugging Face Fundamentals of Agentic AI Certificate" loading="lazy">
                             </div>
                             <div class="project-info">
                                 <h3>Hugging Face Fundamentals of Agentic AI Certificate</h3>
@@ -773,59 +823,48 @@
             </section>
 
             <section id="education" class="section" data-section="educationNavItem">
-                <h2>Education</h2>
-                <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            
-            <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle" align="center">
-                  <img src="assets/imgs/sfu.png" alt="sfu" style="border-style: none" width="128" height="64">
-                </td>
-                <td width="75%" valign="middle">
-                  <h3>Simon Fraser University</h3>
-                  <strong>Master of Science (Applied Sciences) in Visual Computing</strong>
-                  <br>
-                  <em>September 2023 to December 2024</em>
-                  <br>
-                  <p>
-                    <strong>Notable Coursework</strong> - Visual Computing Lab, Machine Learning, Distributed and Cloud Systems, Computer Vision, Natural Language Processing, Computer Animation.
-                  </p>
-                </td>
-            </tr>
+                <div class="sec reveal">§05 · Education</div>
+                <h2 class="reveal">Education</h2>
+                <ol class="edu-timeline">
+                    <li class="edu-item reveal">
+                        <div class="edu-logo"><img src="assets/imgs/sfu.png" alt="Simon Fraser University" loading="lazy"></div>
+                        <div class="edu-body">
+                            <span class="edu-when">September 2023 to December 2024</span>
+                            <h3>Simon Fraser University</h3>
+                            <strong>Master of Science (Applied Sciences) in Visual Computing</strong>
+                            <p class="edu-label">Notable Coursework</p>
+                            <ul class="course-chips">
+                                <li>Visual Computing Lab</li><li>Machine Learning</li><li>Distributed and Cloud Systems</li><li>Computer Vision</li><li>Natural Language Processing</li><li>Computer Animation</li>
+                            </ul>
+                        </div>
+                    </li>
 
-            <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle" align="center">
-                  <img src="assets/imgs/uor.png" alt="uor" style="border-style: none" width="120" height="120">
-                </td>
-                <td width="75%" valign="middle">
-                  <h3>University of Reading</h3>
-                  <strong>Master of Science in Financial Engineering</strong>
-                  <br>
-                  <em>September 2018 to July 2019</em>
-                  <br>
-                  <p>
-                    <strong>Notable Coursework</strong> - Quantitative Methods for Finance, Securities, Futures and Options, Fixed Income and Equity Investments, Stochastic Calculus and Probability
-                    , C++ for Financial Engineering, Essentials of Financial Engineering, Derivatives Modelling, Numerical Methods for Financial Engineering, Derivative Securities: Pricing, Trading and Hedging, Advanced Derivatives Modelling.
-                  </p>
-                </td>
-            </tr>
-            
-            <tr>
-                <td style="padding:20px;width:25%;vertical-align:middle" align="center">
-                  <img src="assets/imgs/nankai.png" alt="uor" style="border-style: none" width="120" height="120">
-                </td>
-                <td width="75%" valign="middle">
-                  <h3>Nankai University</h3>
-                  <strong>Bachelor of Economics in Financial Engineering</strong>
-                  <br>
-                  <em>September 2013 to June 2017</em>
-                  <br>
-                  <p>
-                    <strong>Notable Coursework</strong> - C++ Fundamentals, Matlab for Finance, Econometrics, Linear Algebra, Advanced Mathematics, Statistics, Microeconomics, Macroeconomics.
-                  </p>
-                </td>
-            </tr>
+                    <li class="edu-item reveal">
+                        <div class="edu-logo"><img src="assets/imgs/uor.png" alt="University of Reading" loading="lazy"></div>
+                        <div class="edu-body">
+                            <span class="edu-when">September 2018 to July 2019</span>
+                            <h3>University of Reading</h3>
+                            <strong>Master of Science in Financial Engineering</strong>
+                            <p class="edu-label">Notable Coursework</p>
+                            <ul class="course-chips">
+                                <li>Quantitative Methods for Finance</li><li>Securities, Futures and Options</li><li>Fixed Income and Equity Investments</li><li>Stochastic Calculus and Probability</li><li>C++ for Financial Engineering</li><li>Essentials of Financial Engineering</li><li>Derivatives Modelling</li><li>Numerical Methods for Financial Engineering</li><li>Derivative Securities: Pricing, Trading and Hedging</li><li>Advanced Derivatives Modelling</li>
+                            </ul>
+                        </div>
+                    </li>
 
-        </tbody></table>
+                    <li class="edu-item reveal">
+                        <div class="edu-logo"><img src="assets/imgs/nankai.png" alt="Nankai University" loading="lazy"></div>
+                        <div class="edu-body">
+                            <span class="edu-when">September 2013 to June 2017</span>
+                            <h3>Nankai University</h3>
+                            <strong>Bachelor of Economics in Financial Engineering</strong>
+                            <p class="edu-label">Notable Coursework</p>
+                            <ul class="course-chips">
+                                <li>C++ Fundamentals</li><li>Matlab for Finance</li><li>Econometrics</li><li>Linear Algebra</li><li>Advanced Mathematics</li><li>Statistics</li><li>Microeconomics</li><li>Macroeconomics</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
             </section>
         <footer class="footer">
             &copy; <span id="current-year"></span> Wenhe Wang
@@ -835,6 +874,8 @@
     </div>
 
     <script>
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         // Dark mode toggle functionality
         const darkModeToggle = document.getElementById('darkModeToggle');
         const toggleIcon = document.getElementById('toggleIcon');
@@ -845,16 +886,33 @@
             toggleIcon.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
         });
 
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // YouTube embeds need an http(s) origin as referrer; a page opened from file:// has none,
+        // so locally the player errors. There, swap in a thumbnail that opens the video on YouTube.
+        if (location.protocol === 'file:') {
+            document.querySelectorAll('.project-video iframe[src*="youtube.com/embed/"]').forEach(frame => {
+                const id = frame.src.split('/embed/')[1].split('?')[0];
+                const link = document.createElement('a');
+                link.className = 'video-fallback';
+                link.href = `https://www.youtube.com/watch?v=${id}`;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${frame.title}"><span class="play"></span><span class="note">local preview · opens on YouTube</span>`;
+                frame.replaceWith(link);
+            });
+        }
+
         // Navigation highlight functionality
         const navLinks = document.querySelectorAll('.nav-item');
         const sections = document.querySelectorAll('.section');
+        const progressBar = document.getElementById('progressBar');
 
         function highlightNavOnScroll() {
             let currentSection = '';
             sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (window.scrollY >= (sectionTop - sectionHeight/3)) {
+                const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+                if (window.scrollY >= sectionTop - window.innerHeight / 3) {
                     currentSection = section.getAttribute('id');
                 }
             });
@@ -865,9 +923,170 @@
                     link.classList.add('active');
                 }
             });
+
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
         }
 
-        window.addEventListener('scroll', highlightNavOnScroll);
+        window.addEventListener('scroll', highlightNavOnScroll, { passive: true });
+        highlightNavOnScroll();
+
+        // Path-so-far timeline in the hero
+        (function buildJourney() {
+            const J = [
+                { k: 'nankai', edu: 1, yr: '2013', name: 'Nankai University', what: 'B.Ec. Financial Engineering', when: '2013 – 2017', src: 'assets/imgs/nankai.png' },
+                { k: 'kpmg', yr: '2017', name: 'KPMG', what: 'Consulting', when: '2017 – 2018', src: 'assets/imgs/logos/kpmg.png' },
+                { k: 'uor', edu: 1, yr: '2018', name: 'University of Reading', what: 'M.Sc. Financial Engineering', when: '2018 – 2019', src: 'assets/imgs/uor.png' },
+                { k: 'cgb', yr: '2019', name: 'China Guangfa Bank', what: 'Fintech · fraud detection', when: '2019 – 2021', src: 'assets/imgs/logos/cgb.png', zoom: 1 },
+                { k: 'tiktok', yr: '2021', name: 'TikTok', what: 'Short-video platform · content moderation', when: '2021 – 2023', src: 'assets/imgs/logos/tiktok.png', dark: 1 },
+                { k: 'sfu', edu: 1, yr: '2023', name: 'Simon Fraser University', what: 'M.Sc. Visual Computing', when: '2023 – 2024', src: 'assets/imgs/sfu.png' },
+                { k: 'cavallo', yr: '2024', name: 'Cavallo Technologies', what: 'Fintech · banking AI', when: '2024 – 2025', src: 'assets/imgs/logos/cavallo.png' },
+                { k: 'samsung', yr: '2025', name: 'Samsung Research Canada', what: 'Edge devices · multi-agent assistant', when: '2025', src: 'assets/imgs/logos/samsung.png', cover: 1 },
+                { k: 'autodesk', yr: 'now', name: 'Autodesk', what: 'CAD & BIM · Autodesk Assistant', when: '2025 – present', src: 'assets/imgs/logos/autodesk.png', now: 1 }
+            ];
+            const track = document.getElementById('journeyTrack'), note = document.getElementById('journeyNote');
+            const show = j => { note.innerHTML = `<b>${j.name}</b> · ${j.what} <span>${j.when}</span>`; };
+            J.forEach((j, i) => {
+                const li = document.createElement('li');
+                li.className = 'stop ' + (j.edu ? 'edu' : 'work') + (j.now ? ' now' : '');
+                li.style.setProperty('--i', i);
+                li.tabIndex = 0;
+                li.setAttribute('aria-label', `${j.name}, ${j.what}, ${j.when}`);
+                li.innerHTML = `<span class="yr">${j.yr}</span><span class="dot"></span>
+                    <span class="lg${j.cover ? ' cover' : ''}${j.zoom ? ' zoom' : ''}${j.dark ? ' dark' : ''}"><img src="${j.src}" alt="${j.name}"></span>`;
+                ['mouseenter', 'focus'].forEach(ev => li.addEventListener(ev, () => {
+                    track.querySelectorAll('.stop').forEach(s => s.classList.toggle('sel', s === li));
+                    show(j);
+                }));
+                track.appendChild(li);
+            });
+            const last = track.lastElementChild;
+            last.classList.add('sel');
+            show(J[J.length - 1]);
+        })();
+
+        // Typewriter line in the hero
+        const phrases = ['agents that act.', 'models that see.', 'retrieval that grounds answers.', 'evals that catch failures.', 'ML systems that scale.'];
+        const typed = document.getElementById('typed');
+        if (!reduceMotion) {
+            let p = 0, i = phrases[0].length, deleting = true;
+            setTimeout(function tick() {
+                const word = phrases[p];
+                i += deleting ? -1 : 1;
+                typed.textContent = word.slice(0, i);
+                let wait = deleting ? 35 : 70;
+                if (!deleting && i === word.length) { deleting = true; wait = 2200; }
+                else if (deleting && i === 0) { deleting = false; p = (p + 1) % phrases.length; wait = 300; }
+                setTimeout(tick, wait);
+            }, 2600);
+        }
+
+        // Counts, read from the page itself
+        const counts = {
+            projects: document.querySelectorAll('.project-container .project-card').length,
+            posters: document.querySelectorAll('#posters .project-card').length,
+            certificates: document.querySelectorAll('#certificates .project-card').length
+        };
+
+        // Filter chips (projects by topic, certificates by platform)
+        function initFilter(barId, scope) {
+            const chips = document.querySelectorAll(`#${barId} .filter-chip`);
+            const categories = document.querySelectorAll(`${scope} .cert-category`);
+            const set = f => {
+                chips.forEach(c => c.classList.toggle('on', c.dataset.filter === f));
+                categories.forEach(c => {
+                    const show = f === 'all' || c.dataset.brand === f;
+                    c.classList.toggle('is-hidden', !show);
+                    if (show) c.querySelectorAll('.reveal').forEach(r => r.classList.add('in'));
+                });
+            };
+            chips.forEach(chip => {
+                const f = chip.dataset.filter;
+                chip.querySelector('span').textContent = document.querySelectorAll(
+                    f === 'all' ? `${scope} .project-card` : `${scope} [data-brand="${f}"] .project-card`).length;
+                chip.addEventListener('click', () => set(f));
+            });
+            return set;
+        }
+        const setFilter = initFilter('projectFilter', '.project-container');
+        initFilter('certFilter', '#certificates');
+
+        // Topic graph in the hero
+        (function buildGraph() {
+            const svg = document.getElementById('topicGraph');
+            const NS = 'http://www.w3.org/2000/svg';
+            const el = (tag, attrs, parent) => {
+                const e = document.createElementNS(NS, tag);
+                for (const k in attrs) e.setAttribute(k, attrs[k]);
+                parent.appendChild(e);
+                return e;
+            };
+            const cx = 220, cy = 220, R = 158;
+            const nodes = [
+                { label: 'NLP & LLMs', filter: 'nlp', color: 'var(--violet)' },
+                { label: 'Vision & Graphics', filter: 'cv', color: 'var(--green)' },
+                { label: 'ASR & TTS', filter: 'asr', color: 'var(--gold)' },
+                { label: 'Cloud', filter: 'cloud', color: 'var(--coral)' },
+                { label: 'Finance', filter: 'finance', color: 'var(--gold)' },
+                { label: 'Posters', target: '#posters', color: 'var(--violet)', n: counts.posters },
+                { label: 'Certificates', target: '#certificates', color: 'var(--coral)', n: counts.certificates }
+            ];
+            nodes.forEach((n, i) => {
+                const a = (-90 + i * 360 / nodes.length) * Math.PI / 180;
+                n.x = cx + R * Math.cos(a); n.y = cy + R * Math.sin(a);
+                if (n.filter) n.n = document.querySelectorAll(`.project-container [data-brand="${n.filter}"] .project-card`).length;
+                const edge = el('path', { class: 'edge', d: `M${cx} ${cy} L${n.x} ${n.y}` }, svg);
+                if (!reduceMotion) {
+                    const dot = el('circle', { class: 'pulse-dot', r: 3.5, style: `fill:${n.color}` }, svg);
+                    el('animateMotion', { dur: (2.6 + i * 0.35) + 's', repeatCount: 'indefinite', path: `M${cx} ${cy} L${n.x} ${n.y}` }, dot);
+                }
+                n.edge = edge;
+            });
+            el('circle', { class: 'ring', cx, cy, r: R, fill: 'none' }, svg);
+            const hub = el('g', { class: 'hub' }, svg);
+            el('circle', { cx, cy, r: 50 }, hub);
+            const t1 = el('text', { x: cx, y: cy - 2, 'text-anchor': 'middle', class: 'hub-t' }, hub); t1.textContent = 'Wenhe';
+            const t2 = el('text', { x: cx, y: cy + 16, 'text-anchor': 'middle', class: 'hub-s' }, hub); t2.textContent = 'applied ML';
+            nodes.forEach(n => {
+                const w = Math.max(96, n.label.length * 7.4 + 44), h = 34;
+                const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': `${n.label}: ${n.n}` }, svg);
+                el('rect', { x: n.x - w / 2, y: n.y - h / 2, width: w, height: h, rx: 17, style: `--c:${n.color}` }, g);
+                const t = el('text', { x: n.x - 6, y: n.y + 4.5, 'text-anchor': 'middle', class: 'node-t' }, g); t.textContent = n.label;
+                const c = el('text', { x: n.x + w / 2 - 16, y: n.y + 4.5, 'text-anchor': 'middle', class: 'node-n', style: `fill:${n.color}` }, g); c.textContent = n.n;
+                const go = () => {
+                    if (n.filter) { setFilter(n.filter); document.getElementById('projectFilter').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                    else document.querySelector(n.target).scrollIntoView({ behavior: 'smooth' });
+                };
+                g.addEventListener('click', go);
+                g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+                g.addEventListener('mouseenter', () => n.edge.classList.add('hot'));
+                g.addEventListener('mouseleave', () => n.edge.classList.remove('hot'));
+            });
+        })();
+
+        // Card spotlight that follows the cursor
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('pointermove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+        });
+
+        // Reveal on scroll
+        document.querySelectorAll('.cert-category-header, .project-card, .filter-bar').forEach(e => e.classList.add('reveal'));
+        if ('IntersectionObserver' in window && !reduceMotion) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    en.target.classList.add('in');
+                    io.unobserve(en.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+        } else {
+            document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
+        }
     </script>
 </body>
 </html>
