@@ -543,7 +543,7 @@ nav a.active .nav-no { color: var(--coral); }
 #topicGraph .node-n { font: 700 12px var(--mono); pointer-events: none; }
 
 /* the robot in the middle of the net */
-#topicGraph .bot { --eye: #7ef0c0; outline: none; }
+#topicGraph .bot { --eye: var(--coral); outline: none; }
 #topicGraph .bot-orbit {
     fill: none;
     stroke: var(--violet);
@@ -554,26 +554,33 @@ nav a.active .nav-no { color: var(--coral); }
     transform-origin: center;
     animation: nn-spin 18s linear infinite;
 }
-#topicGraph .bot-stem { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+#topicGraph .bot-body { animation: nn-bob 3.4s ease-in-out infinite; }
+#topicGraph .bot-stem { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
 #topicGraph .bot-bulb {
-    fill: var(--coral);
+    fill: var(--eye);
+    stroke: var(--ink);
+    stroke-width: 2;
     transform-box: fill-box;
     transform-origin: center;
     animation: nn-ping 1.8s ease-in-out infinite;
+    transition: fill .25s ease;
 }
-#topicGraph .bot-ear, #topicGraph .bot-head { fill: var(--ink); }
-#topicGraph .bot-face { fill: #0e0d0b; }
+#topicGraph .bot-ear { fill: var(--violet-t); stroke: var(--ink); stroke-width: 2; }
+#topicGraph .bot-shadow { fill: var(--shadow); }
+#topicGraph .bot-head { fill: #fffdf9; stroke: var(--ink); stroke-width: 2.2; }
+body.dark-mode #topicGraph .bot-head { fill: #f1ebe0; stroke: #f1ebe0; }
 #topicGraph .bot-look { transition: transform .18s ease-out; }
 #topicGraph .bot-eyes {
     transform-box: fill-box;
     transform-origin: center;
     animation: nn-blink 5s infinite;
-    filter: drop-shadow(0 0 4px var(--eye));
 }
-#topicGraph .bot-eyes rect { fill: var(--eye); transition: fill .25s ease; }
-#topicGraph .bot-mouth { fill: none; stroke: var(--eye); stroke-width: 2.6; stroke-linecap: round; transition: stroke .25s ease; }
-#topicGraph .bot-cheek { fill: var(--coral); opacity: 0; transition: opacity .25s ease; }
-#topicGraph .bot.happy .bot-cheek { opacity: .6; }
+#topicGraph .bot-eye { fill: #1d1b18; }
+#topicGraph .bot-shine { fill: #fff; }
+#topicGraph .bot-mouth { fill: none; stroke: #1d1b18; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#topicGraph .bot.happy .bot-mouth { fill: #e0573c; }
+#topicGraph .bot-cheek { fill: #f29a8a; opacity: .5; transition: opacity .25s ease; }
+#topicGraph .bot.happy .bot-cheek { opacity: .9; }
 #topicGraph .bot-say {
     opacity: 0;
     transform: translateY(6px);
@@ -589,7 +596,8 @@ nav a.active .nav-no { color: var(--coral); }
     9% { fill: color-mix(in srgb, var(--violet) 60%, var(--card)); }
 }
 @keyframes nn-spin { to { transform: rotate(360deg); } }
-@keyframes nn-ping { 50% { transform: scale(1.35); fill: var(--gold); } }
+@keyframes nn-ping { 50% { transform: scale(1.25); } }
+@keyframes nn-bob { 50% { transform: translateY(-3px); } }
 @keyframes nn-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 
 .float-chip {
