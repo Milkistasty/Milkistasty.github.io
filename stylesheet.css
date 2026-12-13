@@ -311,6 +311,79 @@ nav a.active .nav-no { color: var(--coral); }
     margin: 14px 0 18px;
 }
 
+/* hand-drawn waving hand next to "Hello!" */
+.wave {
+    display: inline-block;
+    width: 1.05em;
+    height: 1.05em;
+    vertical-align: -.12em;
+    margin-left: .08em;
+    overflow: visible;
+    cursor: pointer;
+}
+.wave .hs-shadow { fill: var(--shadow); stroke: var(--shadow); stroke-width: 5; stroke-linejoin: round; }
+.wave .hs-out { fill: #1d1b18; stroke: #1d1b18; stroke-width: 5; stroke-linejoin: round; }
+.wave .hs-fill, .wave .hs-joint { fill: #fffdf9; }
+body.dark-mode .wave .hs-fill, body.dark-mode .wave .hs-joint { fill: #f1ebe0; }
+.wave .hs-line { fill: none; stroke: #1d1b18; stroke-width: 2.6; stroke-linecap: round; }
+.wave .hs-arm { fill: var(--violet-t); stroke: var(--ink); stroke-width: 2.6; }
+.wave .hs-joint { stroke: #1d1b18; stroke-width: 2.6; }
+.wave .hs-bolt, .wave .hs-led { fill: var(--coral); stroke: #1d1b18; stroke-width: 2; }
+.wave .hs-led {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nn-ping 1.8s ease-in-out infinite;
+}
+.wave-hand {
+    transform-box: view-box;
+    transform-origin: 59px 92px;
+    animation: hand-wave 3.6s ease-in-out infinite;
+}
+.wave:hover .wave-hand { animation: hand-wave-fast .7s ease-in-out infinite; }
+.wave-lines path {
+    fill: none;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: wave-line 3.6s ease-out infinite;
+}
+.wave-lines .wl1, .wave-lines .wl3 { stroke: var(--coral); }
+.wave-lines .wl2 { stroke: var(--violet); animation-delay: .12s; }
+.wave:hover .wave-lines path { animation: none; stroke-dashoffset: 0; }
+.wave-spark {
+    fill: var(--gold);
+    stroke: #1d1b18;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    animation: wave-spark 3.6s ease-out infinite;
+}
+@keyframes hand-wave {
+    0%, 55%, 100% { transform: rotate(0); }
+    8% { transform: rotate(16deg); }
+    16% { transform: rotate(-10deg); }
+    24% { transform: rotate(14deg); }
+    32% { transform: rotate(-8deg); }
+    40% { transform: rotate(10deg); }
+    48% { transform: rotate(-2deg); }
+}
+@keyframes hand-wave-fast {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(18deg); }
+}
+@keyframes wave-line {
+    0%, 4% { stroke-dashoffset: 50; opacity: 1; }
+    22% { stroke-dashoffset: 0; opacity: 1; }
+    45%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes wave-spark {
+    0%, 36% { transform: scale(0) rotate(0); }
+    44% { transform: scale(1.15) rotate(45deg); }
+    56%, 100% { transform: scale(0) rotate(90deg); }
+}
+
 .typeline {
     font: 500 clamp(17px, 1.8vw, 21px) var(--mono);
     color: var(--ink) !important;
