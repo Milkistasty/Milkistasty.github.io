@@ -64,12 +64,12 @@
                         </div>
 
                     </div>
-                    <div class="hero-viz reveal" aria-label="Map of this site's project areas">
-                        <svg id="topicGraph" viewBox="0 0 440 440" role="img"></svg>
+                    <div class="hero-viz reveal" aria-label="Map of this site's project areas, drawn as a neural network">
+                        <svg id="topicGraph" viewBox="0 0 548 460"></svg>
                         <div class="float-chip c1"><b>route</b>(query) → <u>"domain"</u></div>
                         <div class="float-chip c2"><b>call_tool</b>("usage_profile")</div>
                         <div class="float-chip c3"><b>judge</b>(response) → <u>0.92</u></div>
-                        <p class="viz-hint">click a node to jump in</p>
+                        <p class="viz-hint">hover or click an output</p>
                     </div>
                 </div>
             </section>
@@ -1011,56 +1011,168 @@
         const setFilter = initFilter('projectFilter', '.project-container');
         initFilter('certFilter', '#certificates');
 
-        // Topic graph in the hero
-        (function buildGraph() {
+        // Hero map, drawn as a small neural network with a robot in the middle
+        (function buildNet() {
             const svg = document.getElementById('topicGraph');
             const NS = 'http://www.w3.org/2000/svg';
-            const el = (tag, attrs, parent) => {
+            const el = (tag, attrs, parent, text) => {
                 const e = document.createElementNS(NS, tag);
                 for (const k in attrs) e.setAttribute(k, attrs[k]);
+                if (text != null) e.textContent = text;
                 parent.appendChild(e);
                 return e;
             };
-            const cx = 220, cy = 220, R = 158;
-            const nodes = [
-                { label: 'NLP & LLMs', filter: 'nlp', color: 'var(--violet)' },
-                { label: 'Vision & Graphics', filter: 'cv', color: 'var(--green)' },
-                { label: 'ASR & TTS', filter: 'asr', color: 'var(--gold)' },
-                { label: 'Cloud', filter: 'cloud', color: 'var(--coral)' },
-                { label: 'Finance', filter: 'finance', color: 'var(--gold)' },
-                { label: 'Posters', target: '#posters', color: 'var(--violet)', n: counts.posters },
-                { label: 'Certificates', target: '#certificates', color: 'var(--coral)', n: counts.certificates }
+            const column = (x, n, gap) => Array.from({ length: n }, (_, i) => ({ x, y: 225 + (i - (n - 1) / 2) * gap }));
+            const curve = (a, b) => { const m = (a.x + b.x) / 2; return `C${m} ${a.y} ${m} ${b.y} ${b.x} ${b.y}`; };
+            let seed = 11;
+            const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+            const ME = { x: 222, y: 225 }, PILL_X = 372;
+            const inputs = column(58, 4, 56).map((p, i) => ({ ...p, label: ['text', 'pixels', 'audio', 'tables'][i] }));
+            const h1 = column(128, 6, 50);
+            const h2 = column(318, 5, 56);
+            const outs = [
+                { label: 'NLP & LLMs', filter: 'nlp', color: 'var(--violet)', glow: '#a493ff', from: [0] },
+                { label: 'Vision & Graphics', filter: 'cv', color: 'var(--green)', glow: '#6cc79c', from: [1] },
+                { label: 'ASR & TTS', filter: 'asr', color: 'var(--gold)', glow: '#e0b35a', from: [2] },
+                { label: 'Cloud', filter: 'cloud', color: 'var(--coral)', glow: '#ff7a5c', from: [0, 3] },
+                { label: 'Finance', filter: 'finance', color: 'var(--gold)', glow: '#e0b35a', from: [3] },
+                { label: 'Posters', target: '#posters', color: 'var(--violet)', glow: '#a493ff', n: counts.posters, from: [1, 0] },
+                { label: 'Certificates', target: '#certificates', color: 'var(--coral)', glow: '#ff7a5c', n: counts.certificates, from: [0, 3] }
             ];
-            nodes.forEach((n, i) => {
-                const a = (-90 + i * 360 / nodes.length) * Math.PI / 180;
-                n.x = cx + R * Math.cos(a); n.y = cy + R * Math.sin(a);
-                if (n.filter) n.n = document.querySelectorAll(`.project-container [data-brand="${n.filter}"] .project-card`).length;
-                const edge = el('path', { class: 'edge', d: `M${cx} ${cy} L${n.x} ${n.y}` }, svg);
-                if (!reduceMotion) {
-                    const dot = el('circle', { class: 'pulse-dot', r: 3.5, style: `fill:${n.color}` }, svg);
-                    el('animateMotion', { dur: (2.6 + i * 0.35) + 's', repeatCount: 'indefinite', path: `M${cx} ${cy} L${n.x} ${n.y}` }, dot);
-                }
-                n.edge = edge;
+            column(PILL_X, outs.length, 56).forEach((p, m) => {
+                const o = Object.assign(outs[m], p);
+                if (o.filter) o.n = document.querySelectorAll(`.project-container [data-brand="${o.filter}"] .project-card`).length;
+                o.as = [...new Set(o.from.flatMap(i => [i, i + 2]))];
+                o.bs = [m % 5, (m + 2) % 5];
+                o.keys = [
+                    ...o.from.flatMap(i => [i, i + 2].map(j => `i${i}-a${j}`)),
+                    ...o.as.map(j => `a${j}-me`),
+                    ...o.bs.map(k => `me-b${k}`),
+                    ...o.bs.map(k => `b${k}-o${m}`)
+                ];
             });
-            el('circle', { class: 'ring', cx, cy, r: R, fill: 'none' }, svg);
-            const hub = el('g', { class: 'hub' }, svg);
-            el('circle', { cx, cy, r: 50 }, hub);
-            const t1 = el('text', { x: cx, y: cy - 2, 'text-anchor': 'middle', class: 'hub-t' }, hub); t1.textContent = 'Wenhe';
-            const t2 = el('text', { x: cx, y: cy + 16, 'text-anchor': 'middle', class: 'hub-s' }, hub); t2.textContent = 'applied ML';
-            nodes.forEach(n => {
-                const w = Math.max(96, n.label.length * 7.4 + 44), h = 34;
-                const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': `${n.label}: ${n.n}` }, svg);
-                el('rect', { x: n.x - w / 2, y: n.y - h / 2, width: w, height: h, rx: 17, style: `--c:${n.color}` }, g);
-                const t = el('text', { x: n.x - 6, y: n.y + 4.5, 'text-anchor': 'middle', class: 'node-t' }, g); t.textContent = n.label;
-                const c = el('text', { x: n.x + w / 2 - 16, y: n.y + 4.5, 'text-anchor': 'middle', class: 'node-n', style: `fill:${n.color}` }, g); c.textContent = n.n;
+
+            // weights: every layer fully connected, with varied strength
+            const gE = el('g', {}, svg), E = {};
+            const link = (a, b, key) => {
+                const w = rnd();
+                E[key] = el('path', { class: 'nn-e', d: `M${a.x} ${a.y} ${curve(a, b)}`,
+                    'stroke-width': (0.6 + w * 1.1).toFixed(2), 'stroke-opacity': (0.08 + w * 0.26).toFixed(2) }, gE);
+            };
+            inputs.forEach((a, i) => h1.forEach((b, j) => link(a, b, `i${i}-a${j}`)));
+            h1.forEach((a, j) => link(a, ME, `a${j}-me`));
+            h2.forEach((b, k) => link(ME, b, `me-b${k}`));
+            h2.forEach((a, k) => outs.forEach((o, m) => link(a, o, `b${k}-o${m}`)));
+
+            // forward pass: one signal per output, travelling through the robot
+            if (!reduceMotion) {
+                const gD = el('g', {}, svg);
+                outs.forEach((o, m) => {
+                    const a = inputs[o.from[0]], b = h1[o.as[0]], c = h2[o.bs[0]];
+                    const dot = el('circle', { r: 3.4, style: `fill:${o.color}` }, gD);
+                    el('animateMotion', { dur: '4.2s', begin: `-${(m * 0.6).toFixed(1)}s`, repeatCount: 'indefinite',
+                        path: `M${a.x} ${a.y} ${curve(a, b)} ${curve(b, ME)} ${curve(ME, c)} ${curve(c, o)}` }, dot);
+                });
+            }
+
+            // neurons
+            const gN = el('g', {}, svg);
+            const neuron = (p, layer, j) => (p.el = el('circle', { class: 'nn-n', cx: p.x, cy: p.y, r: 7, style: `--l:${layer};--j:${j}` }, gN));
+            inputs.forEach((p, i) => { neuron(p, 0, i); el('text', { class: 'nn-in', x: p.x - 14, y: p.y + 3.5, 'text-anchor': 'end' }, gN, p.label); });
+            h1.forEach((p, j) => neuron(p, 1, j));
+            h2.forEach((p, k) => neuron(p, 3, k));
+            [[58, 'x'], [128, 'h₁'], [ME.x, 'wenhe(x)'], [318, 'h₂'], [PILL_X + 40, 'ŷ']].forEach(([x, t]) =>
+                el('text', { class: 'nn-cap', x, y: 446, 'text-anchor': 'middle' }, svg, t));
+
+            // the robot
+            const bot = el('g', { class: 'bot', transform: `translate(${ME.x} ${ME.y})`, tabindex: 0, role: 'img', 'aria-label': 'A small robot that stands in for Wenhe' }, svg);
+            el('circle', { class: 'bot-orbit', r: 64 }, bot);
+            el('line', { class: 'bot-stem', x1: 0, y1: -48, x2: 0, y2: -64 }, bot);
+            el('circle', { class: 'bot-bulb', cy: -68, r: 5 }, bot);
+            el('rect', { class: 'bot-ear', x: -58, y: -11, width: 10, height: 22, rx: 4 }, bot);
+            el('rect', { class: 'bot-ear', x: 48, y: -11, width: 10, height: 22, rx: 4 }, bot);
+            el('circle', { class: 'bot-head', r: 50 }, bot);
+            el('rect', { class: 'bot-face', x: -35, y: -24, width: 70, height: 46, rx: 16 }, bot);
+            el('circle', { class: 'bot-cheek', cx: -26, cy: 12, r: 4 }, bot);
+            el('circle', { class: 'bot-cheek', cx: 26, cy: 12, r: 4 }, bot);
+            const look = el('g', { class: 'bot-look' }, bot);
+            const eyes = el('g', { class: 'bot-eyes' }, look);
+            el('rect', { x: -19, y: -13, width: 10, height: 15, rx: 5 }, eyes);
+            el('rect', { x: 9, y: -13, width: 10, height: 15, rx: 5 }, eyes);
+            const REST = 'M-8 10 Q0 15 8 10', SMILE = 'M-11 8 Q0 21 11 8';
+            const mouth = el('path', { class: 'bot-mouth', d: REST }, look);
+            const say = el('g', { class: 'bot-say' }, bot);
+            el('rect', { x: -68, y: -112, width: 136, height: 28, rx: 14 }, say);
+            el('path', { d: 'M-7 -84.5 L0 -77 L7 -84.5' }, say);
+            el('text', { x: 0, y: -94, 'text-anchor': 'middle' }, say, "hi, I'm Wenhe 👋");
+
+            // eyes follow the pointer; hovering an output makes the robot look at it
+            let target = null, lastMove = 0, raf = 0;
+            const lookAt = (x, y) => {
+                const dx = x - ME.x, dy = y - ME.y, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
+                look.style.transform = `translate(${(dx / d * 7 * k).toFixed(1)}px, ${(dy / d * 5 * k).toFixed(1)}px)`;
+            };
+            window.addEventListener('pointermove', e => {
+                lastMove = Date.now();
+                if (target || raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = 0;
+                    const ctm = svg.getScreenCTM();
+                    if (!ctm) return;
+                    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+                    lookAt(p.x, p.y);
+                });
+            }, { passive: true });
+            if (!reduceMotion) {
+                setInterval(() => {
+                    if (target || Date.now() - lastMove < 4000) return;
+                    const o = outs[Math.floor(Math.random() * outs.length)];
+                    lookAt(o.x + 40, o.y);
+                }, 2600);
+            }
+            const greet = on => bot.classList.toggle('say', on);
+            setTimeout(() => greet(true), 900);
+            setTimeout(() => greet(false), 4200);
+            bot.addEventListener('click', () => { greet(true); setTimeout(() => greet(false), 2500); });
+
+            const focusOn = o => {
+                target = o;
+                svg.classList.add('focus');
+                svg.style.setProperty('--hc', o.color);
+                bot.style.setProperty('--eye', o.glow);
+                bot.classList.add('happy');
+                mouth.setAttribute('d', SMILE);
+                o.keys.forEach(k => { E[k].classList.add('hot'); gE.appendChild(E[k]); });
+                [...o.from.map(i => inputs[i]), ...o.as.map(j => h1[j]), ...o.bs.map(k => h2[k])].forEach(p => p.el.classList.add('on'));
+                lookAt(o.x + 40, o.y);
+            };
+            const focusOff = () => {
+                target = null;
+                svg.classList.remove('focus');
+                svg.querySelectorAll('.hot, .on').forEach(e => e.classList.remove('hot', 'on'));
+                bot.style.removeProperty('--eye');
+                bot.classList.remove('happy');
+                mouth.setAttribute('d', REST);
+            };
+
+            // outputs: the clickable topic pills
+            outs.forEach(o => {
+                const w = Math.max(96, o.label.length * 7.4 + 44), h = 32, cx = o.x + w / 2;
+                const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': `${o.label}: ${o.n}` }, svg);
+                el('rect', { x: o.x, y: o.y - h / 2, width: w, height: h, rx: 16, style: `--c:${o.color}` }, g);
+                el('text', { x: cx - 6, y: o.y + 4.5, 'text-anchor': 'middle', class: 'node-t' }, g, o.label);
+                el('text', { x: o.x + w - 16, y: o.y + 4.5, 'text-anchor': 'middle', class: 'node-n', style: `fill:${o.color}` }, g, o.n);
                 const go = () => {
-                    if (n.filter) { setFilter(n.filter); document.getElementById('projectFilter').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-                    else document.querySelector(n.target).scrollIntoView({ behavior: 'smooth' });
+                    if (o.filter) { setFilter(o.filter); document.getElementById('projectFilter').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                    else document.querySelector(o.target).scrollIntoView({ behavior: 'smooth' });
                 };
                 g.addEventListener('click', go);
                 g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-                g.addEventListener('mouseenter', () => n.edge.classList.add('hot'));
-                g.addEventListener('mouseleave', () => n.edge.classList.remove('hot'));
+                g.addEventListener('mouseenter', () => focusOn(o));
+                g.addEventListener('mouseleave', focusOff);
+                g.addEventListener('focus', () => focusOn(o));
+                g.addEventListener('blur', focusOff);
             });
         })();
 

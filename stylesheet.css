@@ -494,37 +494,46 @@ nav a.active .nav-no { color: var(--coral); }
 .journey-note b { color: var(--ink); font-weight: 600; }
 .journey-note span { font: 12px var(--mono); color: var(--coral); margin-left: 6px; }
 
-/* topic graph */
+/* neural-net map */
 .hero-viz {
     position: relative;
     max-width: 600px;
     justify-self: center;
     width: 100%;
 }
-#topicGraph { width: 100%; height: auto; display: block; overflow: visible; }
-#topicGraph .edge {
-    stroke: color-mix(in srgb, var(--violet) 40%, var(--line));
-    stroke-width: 1.6;
-    stroke-dasharray: 5 6;
+#topicGraph { width: 100%; height: auto; display: block; overflow: visible; --hc: var(--violet); }
+#topicGraph .nn-e {
     fill: none;
-    animation: flow 1.4s linear infinite;
-    transition: stroke .25s ease, stroke-width .25s ease;
+    stroke: var(--ink);
+    transition: stroke .25s ease, stroke-opacity .25s ease, stroke-width .25s ease, opacity .25s ease;
 }
-#topicGraph .edge.hot { stroke: var(--violet); stroke-width: 2.6; }
-#topicGraph .ring {
-    stroke: var(--line);
-    stroke-width: 1;
-    stroke-dasharray: 2 6;
+#topicGraph.focus .nn-e { opacity: .3; }
+#topicGraph .nn-e.hot {
+    stroke: var(--hc);
+    stroke-opacity: 1;
+    stroke-width: 2.2;
+    opacity: 1;
+    stroke-dasharray: 5 5;
+    animation: nn-flow .9s linear infinite;
 }
-#topicGraph .hub circle { fill: var(--ink); }
-#topicGraph .hub-t { font: 600 19px var(--serif); fill: var(--paper); }
-#topicGraph .hub-s { font: 11px var(--mono); fill: var(--soft); }
+#topicGraph .nn-n {
+    fill: var(--card);
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    animation: nn-fire 4.2s ease-in-out infinite;
+    animation-delay: calc(var(--l) * .5s + var(--j) * .06s);
+    transition: fill .2s ease, stroke .2s ease;
+}
+#topicGraph.focus .nn-n { animation: none; }
+#topicGraph .nn-n.on { fill: var(--hc); stroke: var(--hc); }
+#topicGraph .nn-in { font: 10.5px var(--mono); fill: var(--muted); }
+#topicGraph .nn-cap { font: italic 13px var(--serif); fill: var(--soft); }
 #topicGraph .node { cursor: pointer; outline: none; }
 #topicGraph .node rect {
     fill: var(--card);
     stroke: var(--ink);
     stroke-width: 1.5;
-    transition: fill .2s ease, transform .2s ease;
+    transition: fill .2s ease;
 }
 #topicGraph .node:hover rect, #topicGraph .node:focus-visible rect {
     fill: color-mix(in srgb, var(--c) 16%, var(--card));
@@ -532,7 +541,56 @@ nav a.active .nav-no { color: var(--coral); }
 }
 #topicGraph .node-t { font: 600 12.5px var(--sans); fill: var(--ink); pointer-events: none; }
 #topicGraph .node-n { font: 700 12px var(--mono); pointer-events: none; }
-@keyframes flow { to { stroke-dashoffset: -22; } }
+
+/* the robot in the middle of the net */
+#topicGraph .bot { --eye: #7ef0c0; outline: none; }
+#topicGraph .bot-orbit {
+    fill: none;
+    stroke: var(--violet);
+    stroke-opacity: .5;
+    stroke-width: 1.4;
+    stroke-dasharray: 3 9;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nn-spin 18s linear infinite;
+}
+#topicGraph .bot-stem { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+#topicGraph .bot-bulb {
+    fill: var(--coral);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nn-ping 1.8s ease-in-out infinite;
+}
+#topicGraph .bot-ear, #topicGraph .bot-head { fill: var(--ink); }
+#topicGraph .bot-face { fill: #0e0d0b; }
+#topicGraph .bot-look { transition: transform .18s ease-out; }
+#topicGraph .bot-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nn-blink 5s infinite;
+    filter: drop-shadow(0 0 4px var(--eye));
+}
+#topicGraph .bot-eyes rect { fill: var(--eye); transition: fill .25s ease; }
+#topicGraph .bot-mouth { fill: none; stroke: var(--eye); stroke-width: 2.6; stroke-linecap: round; transition: stroke .25s ease; }
+#topicGraph .bot-cheek { fill: var(--coral); opacity: 0; transition: opacity .25s ease; }
+#topicGraph .bot.happy .bot-cheek { opacity: .6; }
+#topicGraph .bot-say {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+    pointer-events: none;
+}
+#topicGraph .bot-say rect, #topicGraph .bot-say path { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+#topicGraph .bot-say text { font: 11px var(--mono); fill: var(--ink); }
+#topicGraph .bot:hover .bot-say, #topicGraph .bot:focus-visible .bot-say, #topicGraph .bot.say .bot-say { opacity: 1; transform: none; }
+@keyframes nn-flow { to { stroke-dashoffset: -20; } }
+@keyframes nn-fire {
+    0%, 22%, 100% { fill: var(--card); }
+    9% { fill: color-mix(in srgb, var(--violet) 60%, var(--card)); }
+}
+@keyframes nn-spin { to { transform: rotate(360deg); } }
+@keyframes nn-ping { 50% { transform: scale(1.35); fill: var(--gold); } }
+@keyframes nn-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 
 .float-chip {
     position: absolute;
@@ -550,7 +608,7 @@ nav a.active .nav-no { color: var(--coral); }
 .float-chip u { text-decoration: none; color: var(--green); }
 .float-chip.c1 { left: -18px; top: 2%; }
 .float-chip.c2 { right: -24px; top: -34px; animation-delay: -1.7s; }
-.float-chip.c3 { left: -6px; bottom: 6%; animation-delay: -3.3s; }
+.float-chip.c3 { left: -6px; bottom: -12px; animation-delay: -3.3s; }
 @keyframes bob { 50% { transform: translateY(-7px); } }
 
 .viz-hint {
