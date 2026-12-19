@@ -1,6 +1,11 @@
+/**
+ * Data-driven DOM renderers for Projects, Posters, Certificates, and Education.
+ * Reads from `window.PORTFOLIO.data` and exposes `window.PORTFOLIO.renderAll()`.
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
 
+    /** Create an element with optional class name and plain text content. */
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -8,6 +13,13 @@
         return node;
     }
 
+    /**
+     * Render YouTube media for a featured project card.
+     * Under `file://`, YouTube embeds reject requests without an http(s) Referer,
+     * so we render a clickable thumbnail fallback instead of a broken iframe.
+     * @param {Object} item
+     * @returns {HTMLElement}
+     */
     function createVideoMedia(item) {
         const wrap = el('div', 'project-video');
         const id = item.youtubeId;
@@ -40,6 +52,7 @@
         return wrap;
     }
 
+    /** Render a lazy-loaded card thumbnail wrapper. */
     function createImageMedia(item) {
         const wrap = el('div', 'project-image');
         const img = el('img');
@@ -50,6 +63,12 @@
         return wrap;
     }
 
+    /**
+     * Build a portfolio card element (shared by projects, posters, and certificates).
+     * Plain-text fields use `textContent`; only trusted `authorsHtml` uses `innerHTML`.
+     * @param {Object} item
+     * @returns {HTMLElement}
+     */
     function createCard(item) {
         const card = el('div', item.featured ? 'project-card featured' : 'project-card');
         card.appendChild(item.youtubeId ? createVideoMedia(item) : createImageMedia(item));
@@ -83,6 +102,10 @@
         return card;
     }
 
+    /**
+     * Populate a category filter bar with an "All" chip plus one chip per category,
+     * deriving badge counts directly from the category item arrays.
+     */
     function renderFilterBar(barId, categories) {
         const bar = document.getElementById(barId);
         if (!bar) return;
@@ -103,6 +126,7 @@
         });
     }
 
+    /** Render grouped `.cert-category` blocks with auto-computed `.cert-count` badges. */
     function renderCategories(container, categories, gridClass) {
         if (!container) return;
         container.textContent = '';
@@ -126,12 +150,14 @@
         });
     }
 
+    /** Render research poster cards into `#posterGrid`. */
     function renderPosters(container, posters) {
         if (!container) return;
         container.textContent = '';
         posters.forEach(item => container.appendChild(createCard(item)));
     }
 
+    /** Render education timeline items and coursework chips into `#eduTimeline`. */
     function renderEducation(container, education) {
         if (!container) return;
         container.textContent = '';
@@ -161,6 +187,7 @@
         });
     }
 
+    /** Mount all data-driven portfolio sections into the page shell. */
     window.PORTFOLIO.renderAll = function renderAll() {
         const data = window.PORTFOLIO.data || {};
         const projects = data.projectCategories || [];

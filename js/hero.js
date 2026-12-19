@@ -1,6 +1,15 @@
+/**
+ * Hero interactive widgets: the "path so far" timeline and rotating typewriter line.
+ * Exposes `window.PORTFOLIO.initHero(options)`.
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
 
+    /**
+     * Populate `#journeyTrack` with keyboard- and pointer-interactive career/education stops,
+     * defaulting the selection to the most recent stop.
+     * @param {Array<Object>} journey
+     */
     function initJourney(journey) {
         const track = document.getElementById('journeyTrack');
         const note = document.getElementById('journeyNote');
@@ -52,6 +61,11 @@
         }
     }
 
+    /**
+     * Cycle phrases in `#typed` with a delete/type cadence; skipped when reduced motion is enabled.
+     * @param {string[]} phrases
+     * @param {boolean} reduceMotion
+     */
     function initTypewriter(phrases, reduceMotion) {
         const typed = document.getElementById('typed');
         if (!typed || !phrases.length || reduceMotion) return;
@@ -77,6 +91,10 @@
         }, 2600);
     }
 
+    /**
+     * Initialize hero timeline and typewriter widgets.
+     * @param {{ reduceMotion?: boolean }} [options]
+     */
     window.PORTFOLIO.initHero = function initHero(options) {
         const data = window.PORTFOLIO.data || {};
         initJourney(data.journey || []);

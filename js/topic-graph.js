@@ -1,6 +1,15 @@
+/**
+ * Interactive SVG neural-network map (`#topicGraph`) with a pointer-tracking robot.
+ * Reads live category metadata and counts from `window.PORTFOLIO.data` and routes
+ * output pill clicks to the Projects filter bar or Posters / Certificates sections.
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
 
+    /**
+     * Build and wire the `#topicGraph` SVG visualization.
+     * @param {{ reduceMotion?: boolean, setProjectFilter?: (key: string) => void }} [options]
+     */
     window.PORTFOLIO.initTopicGraph = function initTopicGraph(options) {
         const svg = document.getElementById('topicGraph');
         if (!svg) return;
@@ -28,6 +37,7 @@
             return `C${m} ${a.y} ${m} ${b.y} ${b.x} ${b.y}`;
         };
 
+        // Deterministic PRNG so edge stroke weights stay consistent across reloads
         let seed = 11;
         const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
@@ -50,6 +60,7 @@
             { label: 'Certificates', target: '#certificates', color: 'var(--coral)', glow: '#ff7a5c', n: certificatesCount, from: [0, 3] }
         ];
 
+        // Precompute highlighted edge keys per output pill for hover/focus path tracing
         column(PILL_X, outs.length, 56).forEach((p, m) => {
             const o = Object.assign(outs[m], p);
             o.as = [...new Set(o.from.flatMap(i => [i, i + 2]))];
@@ -62,7 +73,7 @@
             ];
         });
 
-        // weights: every layer fully connected, with varied strength
+        // Fully connected inter-layer edges with varied visual weight
         const gE = el('g', {}, svg);
         const E = {};
         const link = (a, b, key) => {
@@ -79,7 +90,7 @@
         h2.forEach((b, k) => link(ME, b, `me-b${k}`));
         h2.forEach((a, k) => outs.forEach((o, m) => link(a, o, `b${k}-o${m}`)));
 
-        // forward pass: one signal per output, travelling through the robot
+        // Ambient forward-pass pulses travelling from inputs through the robot to each output
         if (!reduceMotion) {
             const gD = el('g', {}, svg);
             outs.forEach((o, m) => {
@@ -96,7 +107,7 @@
             });
         }
 
-        // neurons
+        // Layer neurons and axis labels
         const gN = el('g', {}, svg);
         const neuron = (p, layer, j) => (p.el = el('circle', { class: 'nn-n', cx: p.x, cy: p.y, r: 7, style: `--l:${layer};--j:${j}` }, gN));
         inputs.forEach((p, i) => {
@@ -108,7 +119,7 @@
         [[58, 'x'], [128, 'h₁'], [ME.x, 'wenhe(x)'], [318, 'h₂'], [PILL_X + 40, 'ŷ']].forEach(([x, t]) =>
             el('text', { class: 'nn-cap', x, y: 446, 'text-anchor': 'middle' }, svg, t));
 
-        // the robot
+        // Central robot avatar
         const bot = el('g', {
             class: 'bot',
             transform: `translate(${ME.x} ${ME.y})`,
@@ -140,7 +151,7 @@
         el('path', { d: 'M-7 -84.5 L0 -77 L7 -84.5' }, say);
         el('text', { x: 0, y: -94, 'text-anchor': 'middle' }, say, "hi, I'm Wenhe 👋");
 
-        // eyes follow the pointer; hovering an output makes the robot look at it
+        // Map screen pointer coords into SVG space via inverse CTM, throttled to rAF
         let target = null;
         let lastMove = 0;
         let raf = 0;
@@ -170,6 +181,7 @@
             }, 2600);
         }
 
+        // Brief greeting bubble on load, robot click, or waving-hand hover
         const greet = on => bot.classList.toggle('say', on);
         setTimeout(() => greet(true), 900);
         setTimeout(() => greet(false), 4200);
@@ -191,7 +203,7 @@
             mouth.setAttribute('d', SMILE);
             o.keys.forEach(k => {
                 E[k].classList.add('hot');
-                gE.appendChild(E[k]);
+                gE.appendChild(E[k]); // raise active edges above dimmed ones
             });
             [...o.from.map(i => inputs[i]), ...o.as.map(j => h1[j]), ...o.bs.map(k => h2[k])].forEach(p => p.el.classList.add('on'));
             lookAt(o.x + 40, o.y);
@@ -205,7 +217,7 @@
             mouth.setAttribute('d', REST);
         };
 
-        // outputs: clickable topic pills
+        // Clickable & keyboard-accessible output pills
         outs.forEach(o => {
             const w = Math.max(96, o.label.length * 7.4 + 44);
             const h = 32;

@@ -1,4 +1,7 @@
-/* ============ design tokens ============ */
+/* ==========================================================================
+   1/5 · tokens.css — Color palette, theme overrides, and font stacks.
+   Both `html.dark-mode` (set pre-paint in <head>) and `body.dark-mode` match.
+   ========================================================================== */
 :root {
     --paper: #f7f3ec;
     --ink: #1d1b18;

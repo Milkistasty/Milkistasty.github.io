@@ -1,4 +1,6 @@
-/* ============ hero ============ */
+/* ==========================================================================
+   3/5 · hero.css — Hero grid, waving hand, typewriter, journey & neural net.
+   ========================================================================== */
 .hero { min-height: min(88vh, 760px); display: flex; align-items: center; }
 
 .hero-grid {

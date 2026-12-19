@@ -1,3 +1,7 @@
+/**
+ * Research poster cards rendered into `#posterGrid` by `js/render.js`.
+ * Follows the same card schema as `js/data/projects.js` items.
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
     window.PORTFOLIO.data = window.PORTFOLIO.data || {};

@@ -1,3 +1,8 @@
+/**
+ * Project categories and cards rendered by `js/render.js` and indexed by `js/topic-graph.js`.
+ * Category `topic*` fields drive the hero neural-network output pills; items support either
+ * `youtubeId` (rendered as iframe over HTTP(S) or thumbnail link over `file:`) or `image`.
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
     window.PORTFOLIO.data = window.PORTFOLIO.data || {};

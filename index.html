@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/motion.css">
+    <!-- Mark JS-enabled and hydrate saved/system theme before first paint to avoid a flash -->
     <script>
         document.documentElement.classList.add('js');
         try {
@@ -153,6 +154,7 @@
         </div>
     </div>
 
+    <!-- Ordered defer scripts (instead of ES modules) preserve direct file:// preview without CORS errors -->
     <script defer src="js/data/journey.js"></script>
     <script defer src="js/data/projects.js"></script>
     <script defer src="js/data/posters.js"></script>

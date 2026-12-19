@@ -1,3 +1,8 @@
+/**
+ * Hero copy and "path so far" timeline data.
+ * Stop flags: `edu` (education styling), `now` (active pulse),
+ * and logo framing helpers (`cover`, `zoom`, `dark`).
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
     window.PORTFOLIO.data = window.PORTFOLIO.data || {};

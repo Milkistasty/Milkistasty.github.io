@@ -1,3 +1,6 @@
+/**
+ * Education timeline entries rendered into `#eduTimeline` by `js/render.js`.
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
     window.PORTFOLIO.data = window.PORTFOLIO.data || {};

@@ -1,4 +1,6 @@
-/* ============ base ============ */
+/* ==========================================================================
+   2/5 · base.css — Reset, typography, notebook grid, page layout & sidebar.
+   ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }

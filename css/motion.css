@@ -1,4 +1,7 @@
-/* ============ reveal on scroll ============ */
+/* ==========================================================================
+   5/5 · motion.css — Scroll reveals, reduced-motion, and mobile breakpoints.
+   Loaded last so responsive overrides cleanly win the cascade.
+   ========================================================================== */
 .js .reveal {
     opacity: 0;
     transform: translateY(18px);

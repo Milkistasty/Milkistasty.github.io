@@ -1,3 +1,7 @@
+/**
+ * Certificate platforms and credentials rendered into `#certContainer` by `js/render.js`.
+ * Each category's `key` maps to a `--brand-color` rule in `css/components.css`.
+ */
 (() => {
     window.PORTFOLIO = window.PORTFOLIO || {};
     window.PORTFOLIO.data = window.PORTFOLIO.data || {};

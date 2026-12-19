@@ -1,3 +1,8 @@
+/**
+ * Portfolio bootstrapper (loaded last via `<script defer>`).
+ * Order matters: render dynamic sections first so filters, card spotlights,
+ * scroll-spy, and IntersectionObserver reveals attach to the final DOM.
+ */
 (() => {
     const PORTFOLIO = window.PORTFOLIO = window.PORTFOLIO || {};
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,6 +23,10 @@
         }
     }
 
+    /**
+     * Sync light/dark mode on both `<html>` and `<body>` (matching the `<head>` anti-flash script),
+     * defaulting to system `prefers-color-scheme` when no explicit choice is stored.
+     */
     function initTheme() {
         const darkModeToggle = document.getElementById('darkModeToggle');
         const toggleIcon = document.getElementById('toggleIcon');
@@ -41,6 +50,7 @@
         }
     }
 
+    /** Highlight the active sidebar nav link and update the top `#progressBar` on scroll. */
     function initScrollSpy() {
         const navLinks = document.querySelectorAll('.nav-item');
         const sections = document.querySelectorAll('section.section[id]');
@@ -69,6 +79,13 @@
         highlightNavOnScroll();
     }
 
+    /**
+     * Wire category filter chips to toggle `.is-hidden` on `.cert-category` groups.
+     * Newly shown cards receive `.in` immediately so off-screen filtered items aren't stuck invisible.
+     * @param {string} barId
+     * @param {string} scopeSelector
+     * @returns {(filterKey: string) => void}
+     */
     function initFilter(barId, scopeSelector) {
         const chips = document.querySelectorAll(`#${barId} .filter-chip`);
         const categories = document.querySelectorAll(`${scopeSelector} .cert-category`);
@@ -98,6 +115,7 @@
         return set;
     }
 
+    /** Update `--mx`/`--my` CSS variables so the radial hover spotlight tracks the cursor. */
     function initCardSpotlight() {
         document.querySelectorAll('.project-card').forEach(card => {
             card.addEventListener('pointermove', e => {
@@ -108,6 +126,7 @@
         });
     }
 
+    /** Progressively reveal `.reveal` elements as they enter the viewport (or immediately if reduced motion). */
     function initReveal() {
         document.querySelectorAll('.cert-category-header, .project-card, .filter-bar').forEach(e => e.classList.add('reveal'));
 

@@ -1,4 +1,6 @@
-/* ============ project & certificate filters ============ */
+/* ==========================================================================
+   4/5 · components.css — Filters, category themes, cards, video & education.
+   ========================================================================== */
 .filter-bar {
     display: flex;
     flex-wrap: wrap;
