@@ -1,0 +1,44 @@
+/* ============ design tokens ============ */
+:root {
+    --paper: #f7f3ec;
+    --ink: #1d1b18;
+    --muted: #6b645a;
+    --soft: #9a907f;
+    --line: #e3dccf;
+    --card: #fffdf9;
+    --grid: #ece4d6;
+    --margin: #f0c9bc;
+    --shadow: #1d1b18;
+    --violet: #5b3fd1;
+    --violet-t: #ece8fb;
+    --coral: #e0573c;
+    --coral-t: #fbe6e0;
+    --green: #2f7d5b;
+    --green-t: #e2f1e9;
+    --gold: #b7862b;
+    --gold-t: #f6ecd6;
+    --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+}
+
+html.dark-mode,
+body.dark-mode {
+    --paper: #191714;
+    --ink: #f1ebe0;
+    --muted: #b3a996;
+    --soft: #857c6e;
+    --line: #36312a;
+    --card: #221f1b;
+    --grid: #221f1b;
+    --margin: #4a2b23;
+    --shadow: #000000;
+    --violet: #a493ff;
+    --violet-t: #2c2547;
+    --coral: #ff7a5c;
+    --coral-t: #3a2420;
+    --green: #6cc79c;
+    --green-t: #1e3029;
+    --gold: #e0b35a;
+    --gold-t: #352a17;
+}
